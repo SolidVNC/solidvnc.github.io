@@ -1,0 +1,66 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Color values come from tokens/colors.json in the brand repository. */
+:root {
+  --navy: #17215C;
+  --pale-blue: #D3E4FF;
+  --coral: #FF7A59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pale-blue);
+  color: var(--navy);
+  font: 400 1.25rem/1.5 "Familjen Grotesk", Arial, sans-serif;
+}
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.15em; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
+header img { display: block; height: auto; }
+
+h1, h2 { margin: 0; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 3rem;
+  align-items: center;
+  padding-block: 3rem 6rem;
+}
+.hero p { max-width: 32rem; margin: 1.5rem 0 2rem; }
+.hero > img { width: 100%; max-width: 30rem; height: auto; justify-self: end; }
+
+.button {
+  display: inline-block;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+
+.parts { background: var(--navy); color: #FFFFFF; padding-block: 5rem; }
+.parts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 2rem;
+  margin: 2.5rem 0 0;
+}
+.parts dt { font-size: 1.75rem; font-weight: 700; }
+.parts dd { margin: 0.25rem 0 0; color: var(--pale-blue); }
